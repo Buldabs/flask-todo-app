@@ -17,7 +17,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.9'
+        python-version: '3.10'
 
     - name: Install dependencies
       run: |
@@ -26,7 +26,6 @@ jobs:
 
     - name: Initialize SQLite Database
       run: |
-        # В проекте уже есть готовый файл todo.sqlite, просто проверим, что он на месте
         ls -la todo.sqlite || echo "Database file not found, will be created on run"
 
     - name: Run code validation
@@ -36,8 +35,6 @@ jobs:
 
     - name: Smoke test Flask server
       run: |
-        # Запускаем сервер в фоне, как указано в README проекта
         python manage.py runserver &
         sleep 5
-        # Проверяем порт 7345, а не 5000
         curl -f http://127.0.0.1:7345/ || exit 1

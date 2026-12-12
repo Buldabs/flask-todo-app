@@ -3,7 +3,7 @@
 from flask import Flask
 from .controllers import blueprints
 from .configs import config
-from extensions import db
+from .extensions import db
 
 
 def create_app(config_name=None):

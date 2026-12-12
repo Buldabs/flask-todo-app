@@ -35,6 +35,6 @@ jobs:
 
     - name: Smoke test Flask server
       run: |
-        python -c "from application import create_app; create_app().run(host='127.0.0.1', port=7345)" > server.log 2>&1 &
+        python manage.py runserver > server.log 2>&1 &
         sleep 10
         curl -f http://127.0.0.1:7345/ || (cat server.log; exit 1)

@@ -23,7 +23,6 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-        # Убираем старый Flask-Script, который ломает Flask 2.x
         pip uninstall -y Flask-Script
 
     - name: Initialize SQLite Database
@@ -37,7 +36,6 @@ jobs:
 
     - name: Smoke test Flask server
       run: |
-        # Запускаем приложение напрямую через Python, без manage.py
         python -c "from application import create_app; app = create_app(); app.run(host='127.0.0.1', port=7345)" > server.log 2>&1 &
         sleep 10
         curl -f http://127.0.0.1:7345/ || (cat server.log; exit 1)

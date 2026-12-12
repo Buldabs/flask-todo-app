@@ -2,9 +2,9 @@ name: Flask CI
 
 on:
   push:
-    branches: [ «master», «main» ]
+    branches: [ "master", "main" ]
   pull_request:
-    branches: [ «master», «main» ]
+    branches: [ "master", "main" ]
 
 jobs:
   build-and-test:
@@ -17,24 +17,24 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: ‘3.8’
+        python-version: '3.8'
 
     - name: Install dependencies
       run: |
-        python -m pip install —upgrade pip
+        python -m pip install --upgrade pip
         pip install -r requirements.txt
 
     - name: Initialize SQLite Database
       run: |
-        ls -la todo.sqlite || echo «Database file not found, will be created on run»
+        ls -la todo.sqlite || echo "Database file not found, will be created on run"
 
     - name: Run code validation
       run: |
         pip install flake8
-        flake8 . —count —select=E9,F63,F7,F82 —show-source —statistics
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
     - name: Smoke test Flask server
       run: |
-        python -c «from application import create_app; create_app().run(host=‘127.0.0.1’, port=7345)» > server.log 2>&1 &
+        python -c "from application import create_app; create_app().run(host='127.0.0.1', port=7345)" > server.log 2>&1 &
         sleep 10
         curl -f http://127.0.0.1:7345/ || (cat server.log; exit 1)

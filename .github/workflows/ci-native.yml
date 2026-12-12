@@ -22,9 +22,14 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
+        # Жестко фиксируем версии для легаси-кода
+        echo "Flask==2.0.3" >> requirements.txt
+        echo "Werkzeug==2.0.3" >> requirements.txt
+        echo "itsdangerous==2.0.1" >> requirements.txt
+        echo "MarkupSafe==2.0.1" >> requirements.txt
+        echo "Jinja2==3.0.3" >> requirements.txt
+        echo "Flask-SQLAlchemy==2.5.1" >> requirements.txt
         pip install -r requirements.txt
-        # ЖЕСТКИЙ ОТКАТ ВЕРСИЙ (игнорируем конфликты)
-        pip install --force-reinstall Flask==2.0.3 Werkzeug==2.0.3 itsdangerous==2.0.1 MarkupSafe==2.0.1 Jinja2==3.0.3 click==8.0.4
 
     - name: Initialize SQLite Database
       run: |
